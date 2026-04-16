@@ -20,14 +20,6 @@ Recommended runtime:
 
 Large pretrained weights and datasets are not included in this anonymous code package. Place them in the project-relative locations below, or pass explicit paths with command-line arguments.
 
-External files are split into three Baidu Netdisk packages:
-
-| Package | Contents | Link | Extraction code |
-| --- | --- | --- | --- |
-| ckpt | Pretrained weights and checkpoints | https://pan.baidu.com/s/1kLJwQ1WNkBOo2og3AAoBDQ?pwd=73c9 | `73c9` |
-| results | Evaluation results | https://pan.baidu.com/s/1c2xtr9kwE0Dnl2eQQy2UIw?pwd=sfgq | `sfgq` |
-| train_data | Training data | https://pan.baidu.com/s/1lrnjxZOEwayp57mqluXfYw?pwd=i8ke | `i8ke` |
-
 ```text
 GroDePrompt/
   weights/
