@@ -20,6 +20,11 @@ Recommended runtime:
 
 Large pretrained weights and datasets are not included in this anonymous code package. Place them in the project-relative locations below, or pass explicit paths with command-line arguments.
 
+Pretrained files and result files are available from Baidu Netdisk:
+
+- Link: https://pan.baidu.com/s/1tupnpzliozt0jDCufiOcYQ?pwd=ykcg
+- Extraction code: `ykcg`
+
 ```text
 GroDePrompt/
   weights/
