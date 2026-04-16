@@ -1,0 +1,57 @@
+model:
+  base_learning_rate: 4.5e-6
+  target: taming.models.instruct_vqgan.VQModel
+  params:
+    # ckpt_path: ../pretrained/vqgan/ImageNet_f16.ckpt
+    ckpt_path: ../../weights/vqgan/last_1024.ckpt
+    embed_dim: 256
+    n_embed: 1024
+    ddconfig:
+      double_z: False
+      z_channels: 256
+      resolution: 512
+      in_channels: 6
+      out_ch: 3
+      ch: 128
+      ch_mult: [ 1,1,2,2,4]  # num_down = len(ch_mult)-1
+      num_res_blocks: 2
+      attn_resolutions: [16]
+      dropout: 0.0
+
+    lossconfig:
+      target: taming.modules.losses.vqperceptual.VQLPIPSWithDiscriminator
+      params:
+        disc_conditional: False
+        disc_in_channels: 3
+        disc_start: 10000
+        disc_weight: 0.8
+        codebook_weight: 1.0
+
+data:
+  target: main.DataModuleFromConfig
+  params:
+    batch_size: 2
+    num_workers: 4
+    train:
+      target: taming.data.prompt.PromptTrain
+      params:
+        base_dir: ../assets/prompts
+        num_samples: 50000
+        size: 512
+        random_crop: true
+        random_flip: true
+    validation:
+      target: taming.data.prompt.PromptTest
+      params:
+        base_dir: ../assets/prompts
+        num_samples: 2000
+        size: 512
+        random_crop: false
+        random_flip: false
+
+lightning:
+  trainer:
+      accelerator: gpu
+      devices: 0,4
+      strategy: ddp_find_unused_parameters_true
+      max_epochs: 20

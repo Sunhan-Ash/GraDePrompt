@@ -1,0 +1,6 @@
+Placeholder for the VQGAN checkpoint used by train.py.
+
+Put the checkpoint at:
+weights/vqgan/epoch=000034.ckpt
+
+Alternatively, pass another path with --vqgan_ckpt_path.

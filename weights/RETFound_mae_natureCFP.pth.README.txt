@@ -1,0 +1,6 @@
+Placeholder for RETFound_mae_natureCFP.pth.
+
+Put the RETFound pretrained weights at:
+weights/RETFound_mae_natureCFP.pth
+
+Alternatively, pass another path with --retfound_path.

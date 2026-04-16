@@ -1,0 +1,4 @@
+Placeholder for the optional VQGAN initialization checkpoint referenced by the taming-transformers configs.
+
+Put the checkpoint at:
+weights/vqgan/last_1024.ckpt
