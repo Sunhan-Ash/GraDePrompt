@@ -24,18 +24,32 @@ from lightning.pytorch.loggers import WandbLogger,TensorBoardLogger
 from lightning.pytorch.callbacks import ModelCheckpoint
 from utils.fundus_dataset import FundusTestDataset,TrainDataset
 
+PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
+VQGAN_CKPT_PATH = os.path.join(
+    PROJECT_ROOT,
+    "prompt_pool",
+    "taming-transformers",
+    "logs",
+    "2025-12-17T20-27-41_prompt_vqgan",
+    "checkpoints",
+    "epoch=000034.ckpt",
+)
+VQGAN_CONFIG_PATH = os.path.join(
+    PROJECT_ROOT, "prompt_pool", "taming-transformers", "configs", "prompt_vqgan.yaml"
+)
+
 
 class PromptIRModel(pl.LightningModule):
     """Lightning wrapper around GroDePrompt model and losses."""
 
-    def __init__(self, prompt_path=None, retfound_path=None, vqgan_ckpt_path=None, vqgan_config_path=None):
+    def __init__(self):
         super().__init__()
         self.loss_fn_L1  = nn.L1Loss()
         self.prompt_loss = DegradationPromptLoss(
-            vqgan_ckpt_path=vqgan_ckpt_path or opt.vqgan_ckpt_path,
-            vqgan_config_path=vqgan_config_path or opt.vqgan_config_path,
+            vqgan_ckpt_path=VQGAN_CKPT_PATH,
+            vqgan_config_path=VQGAN_CONFIG_PATH,
         )
-        self.net = GroDePrompt_model(prompt_path=prompt_path or opt.prompt_path, retfound_path=retfound_path or opt.retfound_path)
+        self.net = GroDePrompt_model()
 
         self.val_ssim_metric = StructuralSimilarityIndexMeasure(data_range=1.0)
         self.save_dir = opt.output_path # 定义一个保存图像的目录
@@ -176,7 +190,7 @@ def main():
     # Print parsed runtime options for reproducibility/debug.
     print("Options")
     print(opt)
-    if opt.wblogger:
+    if opt.wblogger is not None:
         logger  = WandbLogger(project=opt.wblogger,name="PromptIR-Fundus-Train")
     else:
         logger = TensorBoardLogger(save_dir = "logs/")
@@ -210,7 +224,7 @@ def main():
     # Resume behavior:
     # 1) use opt.resume_path by default
     # 2) if opt.resume=True and last.ckpt exists in ckpt_dir, prefer last.ckpt
-    resume_path = opt.resume_path or None
+    resume_path = opt.resume_path
     last_ckpt_path = os.path.join(opt.ckpt_dir, "last.ckpt")
     if opt.resume and os.path.exists(last_ckpt_path):
         resume_path = last_ckpt_path
@@ -222,5 +236,6 @@ def main():
 
 if __name__ == '__main__': 
     main()
+
 
 

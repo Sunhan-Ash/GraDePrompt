@@ -14,8 +14,6 @@ from tqdm import tqdm
 from net.model import GroDePrompt_model
 from utils.fundus_dataset import FundusTestDataset
 
-PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
-
 
 class AverageMeter:
     def __init__(self):
@@ -98,6 +96,39 @@ def test_fundus(net: GroDePromptTestModel, dataset: FundusTestDataset, testopt):
     print("PSNR: %.2f, SSIM: %.4f" % (psnr.avg, ssim.avg))
 
 
+def load_model_from_checkpoint(testopt) -> GroDePromptTestModel:
+    """Load only the restoration network weights and fail on net mismatches."""
+    device = torch.device("cuda", testopt.cuda)
+    model = GroDePromptTestModel(prompt_path=testopt.prompt_path, retfound_path=testopt.retfound_path)
+    checkpoint = torch.load(testopt.ckpt_name, map_location="cpu", weights_only=False)
+    state_dict = checkpoint.get("state_dict", checkpoint)
+
+    net_state = {}
+    ignored = 0
+    for key, value in state_dict.items():
+        if key.startswith("net."):
+            net_state[key[len("net.") :]] = value
+        elif key.startswith("prompt_loss."):
+            ignored += 1
+
+    if not net_state:
+        raise RuntimeError(f"No net.* weights found in checkpoint: {testopt.ckpt_name}")
+
+    missing, unexpected = model.net.load_state_dict(net_state, strict=False)
+    if missing:
+        raise RuntimeError(
+            "GroDePrompt checkpoint/model mismatch after filtering prompt_loss.*\n"
+            f"missing={len(missing)}: {missing[:20]}\n"
+            f"unexpected={len(unexpected)}: {unexpected[:20]}"
+        )
+
+    model.to(device)
+    print(f"Loaded {len(net_state)} GroDePrompt net tensors; ignored {ignored} prompt_loss tensors.")
+    if unexpected:
+        print(f"Ignored {len(unexpected)} legacy checkpoint tensors not used by GroDePrompt_model: {unexpected[:20]}")
+    return model
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--cuda", type=int, default=0)
@@ -105,12 +136,15 @@ if __name__ == "__main__":
     parser.add_argument(
         "--test_dir",
         type=str,
-        default=os.path.join(PROJECT_ROOT, "data", "test"),
     )
     parser.add_argument("--output_path", type=str, default="output/test_GroDePrompt/")
     parser.add_argument("--ckpt_name", type=str, default="", help="checkpoint path (.ckpt)")
-    parser.add_argument("--prompt_path", type=str, default=os.path.join(PROJECT_ROOT, "prompt_pool", "prompt.pt"))
-    parser.add_argument("--retfound_path", type=str, default=os.path.join(PROJECT_ROOT, "weights", "RETFound_mae_natureCFP.pth"))
+    parser.add_argument(
+        "--prompt_path",
+        type=str,
+        default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "prompt_pool", "prompt.pt"),
+    )
+    parser.add_argument("--retfound_path", type=str, default=None)
     parser.add_argument("--num_workers", type=int, default=0)
     testopt = parser.parse_args()
 
@@ -119,26 +153,10 @@ if __name__ == "__main__":
 
     np.random.seed(0)
     torch.manual_seed(0)
-    if not torch.cuda.is_available():
-        raise RuntimeError("CUDA is required for this test script. Please run on a GPU machine.")
     torch.cuda.set_device(testopt.cuda)
 
     print("CKPT name:", testopt.ckpt_name)
-    try:
-        net = GroDePromptTestModel.load_from_checkpoint(
-            testopt.ckpt_name,
-            strict=True,
-            prompt_path=testopt.prompt_path,
-            retfound_path=testopt.retfound_path,
-        ).cuda()
-    except RuntimeError as err:
-        print(f"[WARN] strict load failed, retry with strict=False.\nReason: {err}")
-        net = GroDePromptTestModel.load_from_checkpoint(
-            testopt.ckpt_name,
-            strict=False,
-            prompt_path=testopt.prompt_path,
-            retfound_path=testopt.retfound_path,
-        ).cuda()
+    net = load_model_from_checkpoint(testopt)
     net.eval()
 
     if testopt.mode == 4:

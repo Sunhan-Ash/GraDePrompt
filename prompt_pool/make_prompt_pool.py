@@ -359,8 +359,8 @@ if __name__ == "__main__":
 
 # 使用方法
 # python build_vqgan_prompt_pool_from_te42.py \
-#   --vqgan_ckpt weights/vqgan/epoch=000034.ckpt \
-#   --output prompt_pool/prompt.pt \
+#   --vqgan_ckpt /data/xusunhan/AIR/fundus_xsh/PromptIR-main/prompt_pool/taming-transformers/logs/2025-12-17T20-27-41_prompt_vqgan/checkpoints/epoch=000034.ckpt \
+#   --output /data/xusunhan/AIR/fundus_xsh/PromptIR-main/prompt_pool/prompt.pt \
 #   --num_samples_per_task 100 \
 #   --image_size 512 \
 #   --device cuda：1

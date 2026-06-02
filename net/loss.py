@@ -36,18 +36,10 @@ class DegradationPromptLoss(nn.Module):
         super().__init__()
 
         print(f"Initializing DegradationPromptLoss...")
-        if not os.path.exists(vqgan_config_path):
-            raise FileNotFoundError(f"VQGAN config not found: {vqgan_config_path}")
-        if not os.path.exists(vqgan_ckpt_path):
-            raise FileNotFoundError(
-                f"VQGAN checkpoint not found: {vqgan_ckpt_path}. "
-                "Place the checkpoint in weights/vqgan/ or pass --vqgan_ckpt_path."
-            )
 
         # 1. 加载配置
         config = OmegaConf.load(vqgan_config_path)
         model_params = config.model.params
-        model_params["ckpt_path"] = None
 
         # 2. 实例化 VQModel (先在 CPU 上初始化)
         self.vqgan = VQModel(**model_params)
@@ -124,16 +116,8 @@ class getDegradePrompt(nn.Module):
         print(f"Initializing DegradationPromptLoss...")
 
         # 1. 加载配置
-        if not os.path.exists(vqgan_config_path):
-            raise FileNotFoundError(f"VQGAN config not found: {vqgan_config_path}")
-        if not os.path.exists(vqgan_ckpt_path):
-            raise FileNotFoundError(
-                f"VQGAN checkpoint not found: {vqgan_ckpt_path}. "
-                "Place the checkpoint in weights/vqgan/ or pass --vqgan_ckpt_path."
-            )
         config = OmegaConf.load(vqgan_config_path)
         model_params = config.model.params
-        model_params["ckpt_path"] = None
 
         # 2. 实例化 VQModel (先在 CPU 上初始化)
         self.vqgan = VQModel(**model_params)

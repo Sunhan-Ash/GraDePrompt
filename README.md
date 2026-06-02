@@ -2,77 +2,64 @@
 
 This folder contains the training and testing code for GroDePrompt.
 
-## Environment
+## Environment Snapshot (Conda: `DARCOT`)
 
-Recommended runtime:
+- OS: `Linux-5.15.0-130-generic-x86_64-with-glibc2.17`
+- Python: `3.8.20`
+- Python path: `/data/xusunhan/miniconda3/envs/DARCOT/bin/python`
+- pip: `24.2`
 
-- Python 3.8
-- PyTorch 2.4.1 with CUDA 12.1
-- torchvision 0.19.1
-- lightning 2.3.3
-- torchmetrics 1.5.2
-- timm 1.0.22
-- numpy 1.24.4
-- opencv-python 4.12.0
-- pillow 10.4.0
+Runtime package versions (checked inside `DARCOT`):
 
-## Required External Files
+- `torch`: `2.4.1+cu121`
+- `torchvision`: `0.19.1+cu121`
+- `lightning`: `2.3.3`
+- `torchmetrics`: `1.5.2`
+- `timm`: `1.0.22`
+- `numpy`: `1.24.4`
+- `opencv-python`: `4.12.0`
+- `pillow`: `10.4.0`
 
-Large pretrained weights and datasets are not included in this anonymous code package. Place them in the project-relative locations below, or pass explicit paths with command-line arguments.
+CUDA status:
 
-```text
-GroDePrompt/
-  weights/
-    RETFound_mae_natureCFP.pth
-    vqgan/
-      epoch=000034.ckpt
-      last_1024.ckpt
-  data/
-    data_dir/
-      type_1/type_1_image_paths.txt
-      ...
-      type_7/type_7_image_paths.txt
-    train/
-      001/{degrade,GT}/
-      010/{degrade,GT}/
-      011/{degrade,GT}/
-      100/{degrade,GT}/
-      101/{degrade,GT}/
-      110/{degrade,GT}/
-      111/{degrade,GT}/
-    test/
-      degrade/
-      GT/
-```
+- `torch.cuda.is_available()`: `True`
+- `torch.version.cuda`: `12.1`
 
-## Train
+## Quick Start
+
+### 1) Activate environment
 
 ```bash
-python train.py \
-  --retfound_path weights/RETFound_mae_natureCFP.pth \
-  --vqgan_ckpt_path weights/vqgan/epoch=000034.ckpt
+conda activate DARCOT
 ```
 
-Optional resume:
+### 2) Train
 
 ```bash
-python train.py --resume --resume_path checkpoints/last.ckpt
+python train.py
 ```
 
-## Test
+### 3) Test
 
 ```bash
 python test.py \
   --cuda 0 \
   --mode 4 \
-  --test_dir data/test \
-  --output_path output/test_GroDePrompt \
-  --ckpt_name checkpoints/best.ckpt \
-  --retfound_path weights/RETFound_mae_natureCFP.pth
+  --test_dir /path/to/test_data \
+  --output_path output/test_GroDePrompt/ \
+  --ckpt_name /path/to/checkpoint.ckpt
 ```
 
-## Notes For Anonymous Review
+## Links (To Be Added)
 
-- Defaults use project-relative paths only.
-- WandB logging is disabled unless `--wblogger` is set.
-- Generated caches, local logs, and personal environment paths should not be included in the submission archive.
+- Pretrained Model: [TODO_ADD_PRETRAINED_MODEL_LINK](#)
+- Visual Results: [TODO_ADD_VISUAL_RESULTS_LINK](#)
+
+## Optional: Export Full Environment
+
+If you need a complete dependency snapshot:
+
+```bash
+conda env export -n DARCOT > environment_darcot.yml
+conda list -n DARCOT
+```

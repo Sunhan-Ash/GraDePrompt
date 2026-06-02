@@ -8,9 +8,6 @@ import os
 
 parser = argparse.ArgumentParser()
 PROJECT_ROOT = os.path.dirname(os.path.abspath(__file__))
-DATA_ROOT = os.path.join(PROJECT_ROOT, "data")
-TRAIN_ROOT = os.path.join(DATA_ROOT, "train")
-WEIGHTS_ROOT = os.path.join(PROJECT_ROOT, "weights")
 
 # Input Parameters
 parser.add_argument('--cuda', type=int, default=0)
@@ -28,50 +25,33 @@ parser.add_argument('--prompt_path',type=str,default=os.path.join(PROJECT_ROOT, 
 parser.add_argument('--clip_model_name',type=str,default='ViT-B-16',help="clip模型的名字")
 
 # data path
-parser.add_argument('--data_file_dir', type=str, default=os.path.join(DATA_ROOT, 'data_dir'), help='directory containing type_X image path files.')
-parser.add_argument('--type_1_dir', type=str, default=os.path.join(TRAIN_ROOT, '001'),
+parser.add_argument('--data_file_dir', type=str, default='/data/xusunhan/AIR/DA-RCOT-main/data_dir_small/', help='where clean images of denoising saves.')
+parser.add_argument('--type_1_dir', type=str, default='/data/xusunhan/AIR/DA-RCOT-main/data/Train_fundus_small/001/',
                     help='where clean images of type_1 saves.')
-parser.add_argument('--type_2_dir', type=str, default=os.path.join(TRAIN_ROOT, '010'),
+parser.add_argument('--type_2_dir', type=str, default='/data/xusunhan/AIR/DA-RCOT-main/data/Train_fundus_small/010/',
                     help='where clean images of type_2 saves.')
-parser.add_argument('--type_3_dir', type=str, default=os.path.join(TRAIN_ROOT, '011'),
+parser.add_argument('--type_3_dir', type=str, default='/data/xusunhan/AIR/DA-RCOT-main/data/Train_fundus_small/011/',
                     help='where clean images of type_3 saves.')
-parser.add_argument('--type_4_dir', type=str, default=os.path.join(TRAIN_ROOT, '100'),
+parser.add_argument('--type_4_dir', type=str, default='/data/xusunhan/AIR/DA-RCOT-main/data/Train_fundus_small/100/',
                     help='where clean images of type_4 saves.')
-parser.add_argument('--type_5_dir', type=str, default=os.path.join(TRAIN_ROOT, '101'),
+parser.add_argument('--type_5_dir', type=str, default='/data/xusunhan/AIR/DA-RCOT-main/data/Train_fundus_small/101/',
                     help='where clean images of type_5 saves.')
-parser.add_argument('--type_6_dir', type=str, default=os.path.join(TRAIN_ROOT, '110'),
+parser.add_argument('--type_6_dir', type=str, default='/data/xusunhan/AIR/DA-RCOT-main/data/Train_fundus_small/110/',
                     help='where clean images of type_6 saves.')
-parser.add_argument('--type_7_dir', type=str, default=os.path.join(TRAIN_ROOT, '111'),
+parser.add_argument('--type_7_dir', type=str, default='/data/xusunhan/AIR/DA-RCOT-main/data/Train_fundus_small/111/',
                     help='where clean images of type_7 saves.')
-parser.add_argument("--test_dir", type=str, default=os.path.join(DATA_ROOT, "test"))
-parser.add_argument('--output_path', type=str, default=os.path.join(PROJECT_ROOT, "output", "test_GroDePrompt"), help='output save path')
-parser.add_argument('--ckpt_path', type=str, default=os.path.join(PROJECT_ROOT, "checkpoints"), help='checkpoint save path')
-parser.add_argument("--wblogger", type=str, default="", help="WandB project name; leave empty to use local TensorBoard logs")
-parser.add_argument("--ckpt_dir", type=str, default=os.path.join(PROJECT_ROOT, "checkpoints"), help="Name of the directory where checkpoints are saved")
-parser.add_argument("--num_gpus", type=int, default=1, help="Number of GPUs to use for training")
-parser.add_argument("--resume", action="store_true", help="resume from ckpt_dir/last.ckpt when available")
+parser.add_argument("--test_dir",type=str,default="/data/xusunhan/AIR/fundus_seg/Retinal-vessel-segmentation/DRIVE/test_data/")
+parser.add_argument('--output_path', type=str, default="output/test_AirNet_DRIVE", help='output save path')
+parser.add_argument('--ckpt_path', type=str, default="test_AirNet_DRIVE", help='checkpoint save path')
+parser.add_argument("--wblogger",type=str,default="",help = "Determine to log to wandb or not and the project name")
+parser.add_argument("--ckpt_dir",type=str,default="test_AirNet_DRIVE",help = "Name of the Directory where the checkpoint is to be saved")
+parser.add_argument("--num_gpus",type=int,default= 2,help = "Number of GPUs to use for training")
+parser.add_argument("--resume",type=bool,default= False ,help = "resume or not")
 parser.add_argument(
     "--resume_path",
     type=str,
-    default="",
+    default=os.path.join(PROJECT_ROOT, "train_ckpt_our_model11", "best-epoch=190-val_ssim=0.9457.ckpt"),
     help="checkpoint path for trainer.fit(..., ckpt_path=...)",
 )
-parser.add_argument(
-    "--retfound_path",
-    type=str,
-    default=os.path.join(WEIGHTS_ROOT, "RETFound_mae_natureCFP.pth"),
-    help="path to RETFound pretrained weights",
-)
-parser.add_argument(
-    "--vqgan_ckpt_path",
-    type=str,
-    default=os.path.join(WEIGHTS_ROOT, "vqgan", "epoch=000034.ckpt"),
-    help="path to VQGAN checkpoint used for prompt supervision",
-)
-parser.add_argument(
-    "--vqgan_config_path",
-    type=str,
-    default=os.path.join(PROJECT_ROOT, "prompt_pool", "taming-transformers", "configs", "prompt_vqgan.yaml"),
-    help="path to VQGAN config file",
-)
 options = parser.parse_args()
+

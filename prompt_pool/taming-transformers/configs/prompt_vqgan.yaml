@@ -4,7 +4,7 @@ model:
   params:
     # ckpt_path: ../pretrained/vqgan/ImageNet_f16.ckpt
     # ckpt_path: logs/2024-10-28T10-53-08_prompt_vqgan/checkpoints/epoch=000021.ckpt
-    ckpt_path: ../../weights/vqgan/last_1024.ckpt
+    ckpt_path: /data/xusunhan/AIR/fundus_xsh/PromptIR-main/pretrain_ckpt/vqgan/last_1024.ckpt
     embed_dim: 256
     n_embed: 1024
     ddconfig:

@@ -4,7 +4,6 @@ Lightweight module notes added for project readability.
 """
 
 import torch
-import os
 
 def make_prompt_pt(path: str = "prompt.pt", hp: int = 64, wp: int = 64, seed: int = 0) -> None:
     torch.manual_seed(seed)
@@ -17,4 +16,4 @@ def make_prompt_pt(path: str = "prompt.pt", hp: int = 64, wp: int = 64, seed: in
     print(f"saved: {path}, shape={tuple(prompt_bank.shape)}, dtype={prompt_bank.dtype}")
 
 if __name__ == "__main__":
-    make_prompt_pt(os.path.join(os.path.dirname(__file__), "prompt.pt"), hp=512, wp=512)
+    make_prompt_pt("/data/xusunhan/AIR/fundus_xsh/PromptIR-main/prompt_pool/prompt.pt", hp=512, wp=512)

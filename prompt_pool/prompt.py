@@ -26,7 +26,7 @@ __all__ = [
 ]
 
 
-PROMPT_PATH = os.path.join(os.path.dirname(__file__), "assets", "prompts")
+PROMPT_PATH = "/data/xusunhan/AIR/fundus_xsh/PromptIR-main/prompt_pool/assets/prompts"
 
 PROMPT_AUGS = {
     "fundus_illumination":distortion_aug.fundus_illumination,
