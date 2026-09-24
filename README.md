@@ -20,6 +20,14 @@ Recommended runtime:
 
 Large pretrained weights and datasets are not included in this anonymous code package. Place them in the project-relative locations below, or pass explicit paths with command-line arguments.
 
+Download the external files from Baidu Netdisk:
+
+| Package | Contents | Download | Extraction code |
+| --- | --- | --- | --- |
+| Weights | Four files, including `epoch=000034.ckpt` | [Download weights](https://pan.baidu.com/s/1k8m-fnq2Y16s7ToGFyMCAQ?pwd=624t) | `624t` |
+| Results | `results` | [Download results](https://pan.baidu.com/s/1EdCPfV2T_kqnHZYGlDIaHw?pwd=u5gt) | `u5gt` |
+| Training data | `EyeQ_train.zip` | [Download training data](https://pan.baidu.com/s/1lUgF1z1Recp5uWT8OQ19_A?pwd=b88j) | `b88j` |
+
 ```text
 GroDePrompt/
   weights/
